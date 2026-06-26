@@ -1,0 +1,105 @@
+/* 02-checkin 每日签到 */
+.page--checkin {
+  min-height: 100vh;
+  background: #FFE4E6;
+  display: flex;
+  flex-direction: column;
+}
+.checkin__body {
+  padding: 24rpx 40rpx;
+}
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 40rpx;
+}
+.title-row__left {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+.title-row__h1 {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  font-size: var(--fs-xl);
+  font-weight: 900;
+  font-style: italic;
+  color: var(--color-text);
+}
+.title-row__sub {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+.title-row__cnt {
+  color: #ef4444;
+  font-weight: bold;
+}
+.mailbox {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: rgba(255,255,255,0.6);
+  padding: 12rpx 24rpx;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-sm);
+}
+.mailbox__cnt {
+  font-size: var(--fs-xs);
+  font-weight: bold;
+  color: #4b5563;
+}
+
+/* 日历卡片 */
+.cal-card {
+  background: #fff;
+  border-radius: var(--radius-xl);
+  padding: 40rpx;
+  box-shadow: 0 12rpx 40rpx rgba(255,155,155,0.12);
+  border: 6rpx solid #fff;
+}
+.cal-card__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 16rpx;
+}
+.day {
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  background: #FFF5F6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.day--checked {
+  background: #FFE4E6;
+  border: 2rpx solid #FF9B9B;
+}
+.day--today {
+  box-shadow: 0 0 0 3rpx #facc15;
+}
+.day--future {
+  opacity: 0.4;
+}
+.day__num {
+  margin-top: 4rpx;
+  font-size: 18rpx;
+  color: var(--color-text-muted);
+  font-weight: bold;
+}
+.day__tag {
+  position: absolute;
+  bottom: -8rpx;
+  background: #ef4444;
+  color: #fff;
+  font-size: 16rpx;
+  padding: 2rpx 8rpx;
+  border-radius: 6rpx;
+  font-weight: bold;
+}
+.checkin__cta {
+  margin-top: 48rpx;
+}

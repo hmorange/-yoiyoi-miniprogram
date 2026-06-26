@@ -1,0 +1,45 @@
+<!-- 02-checkin 每日签到 -->
+<view class="page page--checkin">
+  <status-bar />
+  <view class="checkin__top">
+    <page-nav title="" />
+  </view>
+
+  <view class="checkin__body">
+    <!-- 标题区 -->
+    <view class="title-row">
+      <view class="title-row__left">
+        <text class="title-row__h1">每日签到</text>
+        <icon name="sparkles-fill" size="36" color="#facc15" />
+        <text class="title-row__sub">{{monthLabel}}月已累计签到 <text class="title-row__cnt">{{monthlyCount}}天</text> {{todayChecked ? '（今日已签）' : ''}}</text>
+      </view>
+      <view class="mailbox">
+        <icon name="mail-fill" size="32" color="#FF9B9B" />
+        <text class="mailbox__cnt">0</text>
+      </view>
+    </view>
+
+    <!-- 日历卡片 -->
+    <view class="cal-card">
+      <view class="cal-card__grid">
+        <view
+          wx:for="{{days}}"
+          wx:key="key"
+          class="day {{item.checked ? 'day--checked' : ''}} {{item.today ? 'day--today' : ''}} {{item.future ? 'day--future' : ''}}"
+          bindtap="onDayTap"
+          data-date="{{item.date}}"
+          data-ressignable="{{item.ressignable}}"
+        >
+          <icon wx:if="{{item.checked}}" name="cloud-check-fill" size="40" color="#FF9B9B" />
+          <icon wx:elif="{{item.ressignable}}" name="star-fill" size="36" color="#fde68a" />
+          <text class="day__num">{{item.day}}</text>
+          <view wx:if="{{item.ressignable}}" class="day__tag">可补签</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="checkin__cta">
+      <button class="btn-primary" bindtap="onCheckinToday">{{todayChecked ? '今日已签到' : '立即签到 +' + energyGain + '精力'}}</button>
+    </view>
+  </view>
+</view>

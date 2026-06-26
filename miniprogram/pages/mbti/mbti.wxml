@@ -1,0 +1,47 @@
+<!-- 04-mbti 性格养成 -->
+<view class="page page--mbti">
+  <status-bar />
+  <view class="mbti__nav">
+    <view class="mbti__back" bindtap="onBack"><icon name="arrow-left" size="40" /></view>
+  </view>
+
+  <view class="mbti__head">
+    <view>
+      <text class="mbti__date">{{date}}</text>
+      <text class="mbti__title">{{pet.name}}的MBTI:</text>
+    </view>
+    <view class="mbti__badge">
+      <text>对比初始</text>
+      <icon name="sparkles-fill" size="24" color="#FF9B9B" />
+    </view>
+  </view>
+
+  <view class="mbti__type">
+    <text class="mbti__type-text">{{pet.mbtiType}}</text>
+  </view>
+
+  <view class="mbti__dims card">
+    <view class="dim" wx:for="{{dims}}" wx:key="key">
+      <view class="dim__labels">
+        <text class="dim__label {{item.leftActive ? 'dim__label--active' : ''}}">{{item.left}}</text>
+        <text class="dim__label dim__label--right {{item.rightActive ? 'dim__label--active' : ''}}">{{item.right}}</text>
+      </view>
+      <view class="dim__bar">
+        <text class="dim__pct">{{item.leftPct}}%</text>
+        <view class="progress-bg">
+          <view class="progress-fill" style="width:{{item.leftPct}}%;background:#7BC67E"></view>
+        </view>
+        <text class="dim__pct dim__pct--right">{{item.rightPct}}%</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="mbti__report" bindtap="goReport">
+    <view class="mbti__report-icon"><icon name="file-text-fill" size="40" color="#7BC67E" /></view>
+    <view class="mbti__report-text">
+      <text class="mbti__report-title">养成周报</text>
+      <text class="mbti__report-sub">查看本周性格变化趋势</text>
+    </view>
+    <icon name="right-line" size="32" color="#d1d5db" />
+  </view>
+</view>

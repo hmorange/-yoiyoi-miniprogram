@@ -1,0 +1,46 @@
+<!-- 04-01 养成周报 -->
+<view class="page page--weekly">
+  <status-bar />
+  <view class="weekly__nav">
+    <view class="weekly__back" bindtap="onBack"><icon name="arrow-left" size="40" /></view>
+  </view>
+
+  <view class="weekly__body">
+    <!-- 角色图 -->
+    <view class="weekly__mascot">
+      <view class="weekly__spark"><icon name="sparkles-fill" size="32" color="#facc15" /></view>
+    </view>
+
+    <!-- 当前性格维度 -->
+    <view class="card weekly__dims">
+      <view class="weekly__card-title">
+        <view class="weekly__bar"></view>
+        <text>当前性格维度</text>
+      </view>
+      <view class="wdim" wx:for="{{dims}}" wx:key="key">
+        <text class="wdim__label">{{item.label}}</text>
+        <view class="progress-bg"><view class="progress-fill" style="width:{{item.pct}}%;background:#7BC67E"></view></view>
+        <text class="wdim__pct">{{item.pct}}%</text>
+      </view>
+    </view>
+
+    <!-- 养成周报 -->
+    <view class="card weekly__report">
+      <view class="weekly__report-head">
+        <text class="weekly__report-title">养成周报</text>
+        <text class="weekly__period">{{report.period}}</text>
+      </view>
+      <view class="weekly__summary">{{report.summary}}</view>
+      <view class="weekly__stats">
+        <view class="weekly__stat weekly__stat--blue">
+          <text class="weekly__stat-label">心情指数</text>
+          <text class="weekly__stat-num">{{report.mood}}%</text>
+        </view>
+        <view class="weekly__stat weekly__stat--pink">
+          <text class="weekly__stat-label">互动次数</text>
+          <text class="weekly__stat-num">{{report.interactions}}次</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

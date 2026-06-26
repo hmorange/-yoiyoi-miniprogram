@@ -1,0 +1,46 @@
+<!-- 03-02-01 一点灵光详情 -->
+<view class="page page--detail">
+  <view class="detail__floatbar">
+    <view class="float-btn" bindtap="onBack"><icon name="arrow-left" size="40" /></view>
+  </view>
+
+  <view class="detail__visual">
+    <text wx:if="{{product.special}}" class="detail__special">{{product.special}}专享</text>
+    <image class="detail__img" src="{{product.image}}" mode="aspectFit" />
+    <view class="detail__flash"><icon name="flash-fill" size="40" color="#facc15" /></view>
+  </view>
+
+  <view class="detail__body" wx:if="{{product}}">
+    <view class="detail__tags">
+      <text wx:if="{{product.discount}}" class="tag tag--pink">{{product.discount}}优惠</text>
+    </view>
+    <text class="detail__name">{{product.name}}</text>
+    <view class="detail__price-row">
+      <text class="detail__price">{{product.price}}元</text>
+      <text class="detail__origin">{{product.originPrice}}元</text>
+    </view>
+
+    <view class="desc-card desc-card--yellow">
+      <view class="desc-card__title">
+        <icon name="star-fill" size="32" color="#facc15" />
+        <text>商品故事</text>
+      </view>
+      <text class="desc-card__text">"在宇宙中游荡的光，和呦呦的眼睛一样明亮。"\n\n{{product.desc}}</text>
+    </view>
+
+    <view class="attr-list">
+      <view class="attr" wx:for="{{product.attrs}}" wx:key="label">
+        <text class="attr__label">{{item.label}}</text>
+        <text class="attr__value">{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="buy-bar">
+    <view class="buy-bar__price">
+      <text class="buy-bar__hint">Limited Offer</text>
+      <text class="buy-bar__amount">{{product.price}}</text>
+    </view>
+    <view class="btn-primary buy-bar__btn" bindtap="onPurchase">立即购买</view>
+  </view>
+</view>

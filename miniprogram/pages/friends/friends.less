@@ -1,0 +1,39 @@
+/* 06-friends 好友圈 */
+.page--friends {
+  min-height: 100vh;
+  background: #fffcf0;
+  display: flex;
+  flex-direction: column;
+}
+.friends__top {
+  background: #fce7f3;
+  padding: 8rpx 40rpx 40rpx;
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+}
+.friends__topbar { display: flex; align-items: center; margin-bottom: 32rpx; }
+.friends__back { width: 56rpx; height: 56rpx; border-radius: 50%; background: rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+.friends__user { display: flex; align-items: center; gap: 24rpx; }
+.friends__avatar { width: 112rpx; height: 112rpx; border-radius: 50%; border: 6rpx solid #fff; background: #fff; box-shadow: var(--shadow-md); }
+.friends__userinfo { flex: 1; display: flex; flex-direction: column; gap: 12rpx; }
+.friends__name { font-size: var(--fs-lg); font-weight: bold; color: var(--color-text); }
+.friends__badges { display: flex; gap: 12rpx; }
+.badge { display: flex; align-items: center; gap: 6rpx; background: #fff9e6; border-radius: var(--radius-pill); padding: 4rpx 16rpx; font-size: 18rpx; font-weight: bold; color: #8b4513; }
+
+.friends__body { padding: 32rpx; }
+.notice { display: flex; align-items: center; gap: 24rpx; background: #FFF8DC; border-radius: var(--radius-xl); padding: 24rpx; border: 3rpx solid #fff; box-shadow: var(--shadow-sm); margin-bottom: 32rpx; }
+.notice__icon { width: 72rpx; height: 72rpx; background: #fce7f3; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.notice__text { flex: 1; display: flex; flex-direction: column; gap: 4rpx; }
+.notice__title { font-size: var(--fs-xs); font-weight: bold; color: #374151; }
+.notice__date { font-size: 18rpx; color: var(--color-text-muted); }
+
+.friends__list-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24rpx; padding: 0 16rpx; }
+.friends__list-title { font-weight: bold; color: var(--color-text); }
+.friends__add { display: flex; align-items: center; gap: 6rpx; background: #fce7f3; color: #FF9B9B; padding: 8rpx 24rpx; border-radius: var(--radius-pill); font-size: var(--fs-xs); font-weight: bold; }
+
+.friend-card { display: flex; align-items: center; gap: 24rpx; background: #fff; border-radius: var(--radius-md); padding: 20rpx; margin-bottom: 20rpx; box-shadow: var(--shadow-sm); }
+.friend-card__avatar { width: 88rpx; height: 88rpx; border-radius: 50%; background: #f0fdf4; }
+.friend-card__info { flex: 1; display: flex; flex-direction: column; gap: 8rpx; }
+.friend-card__name { font-size: var(--fs-sm); font-weight: bold; color: var(--color-text); }
+.friend-card__meta { display: flex; gap: 16rpx; font-size: 16rpx; color: var(--color-text-muted); }
+.friend-card__poke { width: 64rpx; height: 64rpx; border-radius: 50%; background: #fce7f3; display: flex; align-items: center; justify-content: center; }

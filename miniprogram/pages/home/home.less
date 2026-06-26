@@ -1,0 +1,217 @@
+/* 01-home 首页 */
+.page--home {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #7BC67E, #fdfcfb);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 40rpx;
+}
+
+/* 用户信息区 */
+.user-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24rpx 32rpx;
+}
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+.user-info__avatar {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  border: 4rpx solid #fff;
+  background: #fff;
+}
+.user-info__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+.user-info__name {
+  color: #fff;
+  font-weight: bold;
+  font-size: var(--fs-lg);
+}
+.user-info__status {
+  color: rgba(255,255,255,0.8);
+  font-size: var(--fs-xs);
+}
+.notify-btn {
+  position: relative;
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.notify-btn__dot {
+  position: absolute;
+  top: 14rpx;
+  right: 16rpx;
+  width: 16rpx;
+  height: 16rpx;
+  background: #ef4444;
+  border-radius: 50%;
+}
+
+/* 状态卡片 */
+.status-row {
+  display: flex;
+  gap: 16rpx;
+  padding: 24rpx 32rpx 0;
+}
+.status-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  flex: 1;
+}
+.chip {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  background: rgba(0,0,0,0.1);
+  backdrop-filter: blur(8rpx);
+  border-radius: var(--radius-pill);
+  padding: 12rpx 24rpx;
+  color: #fff;
+  font-size: var(--fs-xs);
+}
+.chip__plus {
+  width: 32rpx;
+  height: 32rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--fs-xs);
+}
+.collab-card {
+  width: 180rpx;
+  padding: 16rpx;
+  border-radius: var(--radius-md);
+  background: rgba(255, 230, 180, 0.9);
+  display: flex;
+  flex-direction: column;
+}
+.collab-card__title {
+  font-weight: bold;
+  font-size: var(--fs-xs);
+  color: var(--color-orange-800);
+}
+.collab-card__sub {
+  font-size: 18rpx;
+  color: #f97316;
+}
+
+/* 主体形象 */
+.pet-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+/* 呼吸层：承载缩放循环。透明图无需圆形裁切，直接浮在绿色页面上 */
+.yooyo-stage {
+  width: 480rpx;
+  height: 480rpx;
+  position: relative;
+  animation: breathe 4s ease-in-out infinite;
+}
+/* 张望层：吉祥物位图，小幅旋转模拟张望 */
+.yooyo-img {
+  width: 100%;
+  height: 100%;
+  animation: lookaround 7s ease-in-out infinite;
+}
+/* 眨眼层：定时眼部闪现（位置 apply 时按实测对位） */
+.yooyo-blink {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 150rpx;
+  height: 36rpx;
+  transform: translate(-50%, -50%);
+  background: rgba(123,198,126,0.0);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: blink 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes lookaround {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2deg); }
+  75% { transform: rotate(2deg); }
+}
+
+/* 眨眼：长时间静止中插入一次极短的下眼皮闪现，制造不规律感 */
+@keyframes blink {
+  0%, 82%, 100% { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
+  84%, 88% { transform: translate(-50%, -50%) scaleY(1); opacity: 0.55; }
+  90% { transform: translate(-50%, -50%) scaleY(0); opacity: 0; }
+}
+
+/* 功能宫格 */
+.quick-grid {
+  margin: 24rpx 32rpx;
+  padding: 32rpx;
+  background: var(--color-beige);
+  border-radius: var(--radius-xl);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
+}
+.quick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+.quick-item__icon {
+  position: relative;
+  width: 96rpx;
+  height: 96rpx;
+  background: #fff;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.quick-item__icon:active { transform: scale(0.95); }
+.quick-item__icon--mbti {
+  background: #facc15;
+  color: #fff;
+  font-size: var(--fs-xs);
+  font-weight: 900;
+  font-style: italic;
+}
+.quick-item__badge {
+  position: absolute;
+  top: -6rpx;
+  right: -6rpx;
+  width: 20rpx;
+  height: 20rpx;
+  background: #ef4444;
+  border: 4rpx solid var(--color-beige);
+  border-radius: 50%;
+}
+.quick-item__label {
+  font-size: 20rpx;
+  font-weight: bold;
+  color: #4b5563;
+}

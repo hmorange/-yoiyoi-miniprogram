@@ -1,0 +1,82 @@
+/* 03-01 灵光潮详情 */
+.page--detail {
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.detail__floatbar {
+  position: absolute;
+  top: env(safe-area-inset-top);
+  left: 24rpx;
+  right: 24rpx;
+  display: flex;
+  justify-content: space-between;
+  z-index: 20;
+}
+.float-btn {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(8rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.detail__visual {
+  height: 560rpx;
+  background: linear-gradient(135deg, #FFF8DC 0%, #FFE4E6 100%);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.detail__img { width: 320rpx; height: 320rpx; position: relative; z-index: 2; }
+.detail__spark { position: absolute; top: 40rpx; right: 40rpx; z-index: 3; }
+.glow-ring {
+  position: absolute;
+  width: 320rpx;
+  height: 320rpx;
+  border: 6rpx solid rgba(255,155,155,0.3);
+  border-radius: 50%;
+  animation: spin 10s linear infinite;
+}
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.detail__body { padding: 40rpx; }
+.detail__tags { display: flex; gap: 12rpx; margin-bottom: 16rpx; }
+.detail__name { font-size: 44rpx; font-weight: 900; color: var(--color-text); }
+.detail__price-row { display: flex; align-items: baseline; gap: 16rpx; margin: 16rpx 0 32rpx; }
+.detail__price { font-size: 52rpx; font-weight: 900; color: #FF9B9B; }
+.detail__origin { color: var(--color-text-light); text-decoration: line-through; font-size: var(--fs-sm); font-style: italic; }
+
+.desc-card {
+  background: rgba(255,243,246,0.5);
+  border-radius: var(--radius-md);
+  padding: 24rpx;
+  border: 2rpx solid #fff0f3;
+  margin-bottom: 32rpx;
+}
+.desc-card__title { display: flex; align-items: center; gap: 12rpx; font-weight: bold; font-size: var(--fs-sm); color: var(--color-text); margin-bottom: 12rpx; }
+.desc-card__text { font-size: var(--fs-xs); color: #6b7280; line-height: 1.7; }
+
+.attr-list { display: flex; flex-direction: column; }
+.attr { display: flex; justify-content: space-between; padding: 20rpx 0; border-bottom: 2rpx solid #f9fafb; }
+.attr__label { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.attr__value { font-size: var(--fs-sm); font-weight: bold; color: #374151; }
+
+.buy-bar {
+  margin-top: auto;
+  background: #fff;
+  padding: 24rpx 40rpx;
+  border-top: 2rpx solid #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.buy-bar__hint { font-size: 20rpx; color: var(--color-text-muted); font-weight: bold; }
+.buy-bar__amount { font-size: var(--fs-xl); font-weight: 900; color: #FF9B9B; }
+.buy-bar__btn { padding: 20rpx 64rpx; font-size: var(--fs-base); }

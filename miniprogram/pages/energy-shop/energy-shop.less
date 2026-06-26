@@ -1,0 +1,52 @@
+/* 03-02 精力商城 */
+.page--energy-shop {
+  min-height: 100vh;
+  background: #fffcfd;
+  display: flex;
+  flex-direction: column;
+}
+.energy-shop__body { padding: 24rpx 32rpx 48rpx; }
+.product-list { display: flex; flex-direction: column; gap: 24rpx; }
+.product-card {
+  position: relative;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 20rpx;
+  border: 2rpx solid #FFD1D1;
+  display: flex;
+  gap: 24rpx;
+}
+.product-card__special-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: #FF9B9B;
+  color: #fff;
+  padding: 4rpx 20rpx;
+  border-radius: 24rpx 0 24rpx 0;
+  font-size: 18rpx;
+  font-weight: bold;
+}
+.product-card__img {
+  width: 144rpx;
+  height: 144rpx;
+  background: #fefce8;
+  border-radius: var(--radius-md);
+  padding: 12rpx;
+  flex-shrink: 0;
+}
+.product-card__main { flex: 1; display: flex; flex-direction: column; }
+.product-card__head { display: flex; justify-content: space-between; align-items: flex-start; }
+.product-card__name { font-weight: bold; font-size: var(--fs-sm); color: var(--color-text); }
+.tag--pink { background: #ffe4e6; color: #FF9B9B; }
+.product-card__price-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; }
+.product-card__origin { display: block; color: var(--color-text-light); font-size: 18rpx; text-decoration: line-through; }
+.product-card__price { color: #FF9B9B; font-weight: bold; font-size: var(--fs-base); }
+.product-card__buy {
+  background: #FF9B9B;
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 6rpx 24rpx;
+  font-weight: bold;
+  font-size: var(--fs-sm);
+}

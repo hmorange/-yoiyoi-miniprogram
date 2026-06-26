@@ -1,0 +1,8 @@
+<!-- page-nav：子页通用导航条（返回 + 标题），配合 status-bar 使用 -->
+<view class="page-nav safe-top">
+  <view class="page-nav__back" bindtap="onBack" hover-class="page-nav__back--hover" aria-role="button" aria-label="返回">
+    <icon name="arrow-left" size="40" color="{{color}}" />
+  </view>
+  <text class="page-nav__title" style="color:{{color}}">{{title}}</text>
+  <view class="page-nav__right"><slot name="right"></slot></view>
+</view>

@@ -1,0 +1,53 @@
+/* 04-mbti 性格养成 */
+.page--mbti {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #E8F7EA, #fff);
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 40rpx;
+}
+.mbti__nav { padding: 8rpx 24rpx; }
+.mbti__back {
+  width: 72rpx; height: 72rpx; border-radius: 50%;
+  background: #fff; display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.mbti__head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  padding: 24rpx 40rpx;
+}
+.mbti__date { display: block; font-size: var(--fs-xs); color: var(--color-text-muted); }
+.mbti__title { font-size: var(--fs-xl); font-weight: bold; color: var(--color-text); }
+.mbti__badge {
+  display: flex; align-items: center; gap: 8rpx;
+  background: #fff; border-radius: var(--radius-pill);
+  padding: 8rpx 20rpx; font-size: 18rpx; font-weight: bold; color: #FF9B9B;
+  box-shadow: var(--shadow-sm);
+}
+.mbti__type { display: flex; justify-content: center; }
+.mbti__type-text {
+  font-size: 140rpx; font-weight: 900; color: #7BC67E;
+  -webkit-text-stroke: 6rpx #fff;
+  filter: drop-shadow(0 6rpx 8rpx rgba(123,198,126,0.2));
+  line-height: 1;
+}
+.mbti__dims { margin: 24rpx 40rpx; background: rgba(255,255,255,0.6); backdrop-filter: blur(8rpx); }
+.dim { display: flex; flex-direction: column; gap: 12rpx; padding: 16rpx 0; }
+.dim__labels { display: flex; justify-content: space-between; font-size: 20rpx; font-weight: bold; }
+.dim__label { color: var(--color-text-muted); }
+.dim__label--active { color: #7BC67E; }
+.dim__bar { display: flex; align-items: center; gap: 12rpx; }
+.dim__pct { font-size: 18rpx; width: 64rpx; color: var(--color-text-muted); }
+.dim__pct--right { text-align: right; }
+.mbti__report {
+  margin: 24rpx 40rpx;
+  background: #fff; border-radius: var(--radius-md); padding: 24rpx;
+  display: flex; align-items: center; gap: 20rpx; box-shadow: var(--shadow-sm);
+}
+.mbti__report-icon {
+  width: 80rpx; height: 80rpx; background: #f0fdf4; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center;
+}
+.mbti__report-text { flex: 1; display: flex; flex-direction: column; gap: 4rpx; }
+.mbti__report-title { font-weight: bold; font-size: var(--fs-sm); color: var(--color-text); }
+.mbti__report-sub { font-size: 18rpx; color: var(--color-text-muted); }

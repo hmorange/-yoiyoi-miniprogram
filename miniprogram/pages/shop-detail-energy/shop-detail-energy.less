@@ -1,0 +1,92 @@
+/* 03-02-01 一点灵光详情 */
+.page--detail {
+  min-height: 100vh;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+.detail__floatbar {
+  position: absolute;
+  top: env(safe-area-inset-top);
+  left: 24rpx;
+  right: 24rpx;
+  display: flex;
+  justify-content: space-between;
+  z-index: 20;
+}
+.float-btn {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(8rpx);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+.detail__visual {
+  height: 560rpx;
+  background: linear-gradient(135deg, #f0fdf4 0%, #fffbeb 100%);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+.detail__img { width: 280rpx; height: 280rpx; }
+.detail__special {
+  position: absolute;
+  top: 160rpx;
+  left: 0;
+  background: #FF9B9B;
+  color: #fff;
+  padding: 8rpx 28rpx;
+  border-radius: 0 32rpx 32rpx 0;
+  font-size: var(--fs-xs);
+  font-weight: bold;
+  box-shadow: var(--shadow-pink);
+}
+.detail__flash {
+  position: absolute;
+  top: 80rpx;
+  left: 80rpx;
+  width: 80rpx;
+  height: 80rpx;
+  background: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+.detail__body { padding: 40rpx; }
+.detail__tags { display: flex; gap: 12rpx; margin-bottom: 16rpx; }
+.tag--pink { background: #ffe4e6; color: #FF9B9B; }
+.detail__name { font-size: 44rpx; font-weight: 900; color: var(--color-text); }
+.detail__price-row { display: flex; align-items: baseline; gap: 16rpx; margin: 16rpx 0 32rpx; }
+.detail__price { font-size: 52rpx; font-weight: 900; color: #FF9B9B; }
+.detail__origin { color: var(--color-text-light); text-decoration: line-through; font-size: var(--fs-sm); font-style: italic; }
+
+.desc-card { border-radius: var(--radius-md); padding: 24rpx; border: 2rpx solid #fef9c3; margin-bottom: 32rpx; }
+.desc-card--yellow { background: rgba(254,252,232,0.5); }
+.desc-card__title { display: flex; align-items: center; gap: 12rpx; font-weight: bold; font-size: var(--fs-sm); color: var(--color-text); margin-bottom: 12rpx; }
+.desc-card__text { font-size: var(--fs-xs); color: #6b7280; line-height: 1.7; font-style: italic; }
+
+.attr-list { display: flex; flex-direction: column; }
+.attr { display: flex; justify-content: space-between; padding: 20rpx 0; border-bottom: 2rpx solid #f9fafb; }
+.attr__label { font-size: var(--fs-sm); color: var(--color-text-muted); }
+.attr__value { font-size: var(--fs-sm); font-weight: bold; color: #374151; }
+
+.buy-bar {
+  margin-top: auto;
+  background: #fff;
+  padding: 24rpx 40rpx;
+  border-top: 2rpx solid #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.buy-bar__hint { font-size: 18rpx; color: var(--color-text-muted); font-weight: bold; letter-spacing: 4rpx; }
+.buy-bar__amount { font-size: var(--fs-xl); font-weight: 900; color: #FF9B9B; }
+.buy-bar__btn { padding: 20rpx 64rpx; font-size: var(--fs-base); }

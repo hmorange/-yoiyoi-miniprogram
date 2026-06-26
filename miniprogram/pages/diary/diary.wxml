@@ -1,0 +1,54 @@
+<!-- 07-diary 心事日记 -->
+<view class="page page--diary">
+  <status-bar />
+  <view class="diary__head">
+    <view class="diary__head-left">
+      <view class="diary__back" bindtap="onBack"><icon name="arrow-left" size="32" /></view>
+    </view>
+  </view>
+
+  <view class="diary__body">
+    <view class="diary__meta">
+      <view class="diary__meta-left">
+        <text class="diary__month">{{monthLabel}}<icon name="down-line" size="28" color="#1f2937" /></text>
+      </view>
+      <view class="diary__companion">相伴{{companionDays}}天</view>
+    </view>
+
+    <!-- 星期导航 -->
+    <scroll-view scroll-x class="diary__week" enhanced show-scrollbar="{{false}}">
+      <view class="week-day {{day.active ? 'week-day--active' : ''}}" wx:for="{{week}}" wx:key="d" wx:for-item="day">
+        <text class="week-day__label">{{day.label}}</text>
+        <view class="week-day__num">{{day.d}}</view>
+        <view wx:if="{{day.hasEntry}}" class="week-day__dot"></view>
+      </view>
+    </scroll-view>
+
+    <!-- 日记列表 -->
+    <view class="diary__list">
+      <view class="entry {{item.type === 'os' ? 'entry--os' : ''}}" wx:for="{{entries}}" wx:key="id">
+        <block wx:if="{{item.type === 'diary'}}">
+          <view class="entry__head">
+            <view class="entry__icon"><icon name="calendar-2-fill" size="28" color="#FF9B9B" /></view>
+            <text class="entry__title">{{item.title}}</text>
+            <text class="entry__time">{{item.time}}</text>
+          </view>
+          <text class="entry__content">{{item.content}}</text>
+        </block>
+        <block wx:else>
+          <view class="entry__os-head">
+            <text class="entry__os-tag">内心 OS</text>
+            <text class="entry__time">{{item.time}}</text>
+          </view>
+          <text class="entry__content entry__content--os">{{item.content}}</text>
+        </block>
+      </view>
+
+      <!-- 新增入口 -->
+      <view class="entry entry--add" bindtap="onAdd">
+        <icon name="add-circle-line" size="56" color="#f9a8d4" />
+        <text class="entry__add-text">记录今天的心情...</text>
+      </view>
+    </view>
+  </view>
+</view>

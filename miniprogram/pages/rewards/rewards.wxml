@@ -1,0 +1,45 @@
+<!-- 05-rewards 成长奖励 -->
+<view class="page page--rewards">
+  <status-bar />
+  <view class="rewards__top">
+    <view class="rewards__back" bindtap="onBack"><icon name="arrow-left" size="40" /></view>
+  </view>
+
+  <!-- 奖励领取区 -->
+  <view class="rewards__box-area">
+    <text class="rewards__box-title">惊喜奖励箱</text>
+    <view class="rewards__grid">
+      <view class="rbox-col" wx:for="{{boxes}}" wx:key="id">
+        <view class="rbox rbox--{{item.status}}">
+          <image class="rbox__img" src="{{item.image}}" mode="aspectFit" />
+          <view wx:if="{{item.status === 'claimed'}}" class="rbox__q">?</view>
+        </view>
+        <text wx:if="{{item.status === 'claimed'}}" class="rbox__label rbox__label--claimed">已领取</text>
+        <view wx:elif="{{item.status === 'available'}}" class="rbox__btn" bindtap="onClaim" data-id="{{item.id}}">领取</view>
+        <text wx:else class="rbox__label rbox__label--locked">开发中</text>
+      </view>
+    </view>
+    <view class="rewards__progress">
+      <icon name="heart-fill" size="28" color="#FF9B9B" />
+      <view class="progress-bg"><view class="progress-fill" style="width:{{progressPct}}%;background:#FF9B9B"></view></view>
+      <icon name="heart-fill" size="28" color="#fbcfe8" />
+    </view>
+  </view>
+
+  <!-- 每日任务 -->
+  <view class="rewards__tasks">
+    <view class="rewards__tasks-head">
+      <text>每日任务</text>
+      <text class="rewards__tasks-cnt">已完成 {{doneCount}}/{{tasks.length}}</text>
+    </view>
+    <view class="task" wx:for="{{tasks}}" wx:key="id">
+      <view class="task__icon"><icon name="{{item.icon}}" size="40" color="#FF9B9B" /></view>
+      <view class="task__main">
+        <text class="task__title">{{item.title}}</text>
+        <text class="task__desc">{{item.desc}} {{item.progress}}/{{item.target}}</text>
+      </view>
+      <text wx:if="{{item.done}}" class="task__done">已完成</text>
+      <view wx:else class="task__btn" bindtap="onTaskAction" data-id="{{item.id}}" data-target="{{item.actionTarget}}">{{item.action}}</view>
+    </view>
+  </view>
+</view>

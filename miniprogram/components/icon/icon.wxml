@@ -1,0 +1,8 @@
+<!-- icon.wxml：本地 SVG 图标，base64 后用 <image> 渲染 -->
+<image
+  class="icon"
+  src="{{src}}"
+  mode="aspectFit"
+  style="width:{{size}}rpx;height:{{size}}rpx;"
+/>
+

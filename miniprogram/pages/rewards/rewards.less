@@ -1,0 +1,51 @@
+/* 05-rewards 成长奖励 */
+.page--rewards {
+  min-height: 100vh;
+  background: #FFF0F3;
+  display: flex;
+  flex-direction: column;
+}
+.rewards__top { padding: 8rpx 24rpx; }
+.rewards__back { width: 72rpx; height: 72rpx; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.rewards__box-area {
+  padding: 16rpx 40rpx 40rpx;
+  background: rgba(255,255,255,0.4);
+  backdrop-filter: blur(8rpx);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  border-bottom: 2rpx solid #ffe4e6;
+}
+.rewards__box-title { font-weight: bold; font-size: var(--fs-lg); color: var(--color-text); display: block; margin-bottom: 32rpx; }
+.rewards__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20rpx; margin-bottom: 32rpx; }
+.rbox-col { display: flex; flex-direction: column; align-items: center; gap: 12rpx; }
+.rbox {
+  width: 100%; aspect-ratio: 1; background: #fff; border-radius: var(--radius-md);
+  display: flex; align-items: center; justify-content: center; position: relative;
+  box-shadow: 0 4rpx 10rpx rgba(255,182,193,0.2);
+}
+.rbox--available { border: 3rpx solid #fbcfe8; }
+.rbox--claimed { border: 3rpx solid #fff; }
+.rbox--locked { background: #f9fafb; border: 3rpx solid #f3f4f6; opacity: 0.5; }
+.rbox__img { width: 80%; height: 80%; }
+.rbox--locked .rbox__img { filter: grayscale(1); }
+.rbox__q { position: absolute; top: -4rpx; right: -4rpx; background: #fce7f3; color: #FF9B9B; border-radius: 50%; width: 32rpx; height: 32rpx; display: flex; align-items: center; justify-content: center; font-size: 18rpx; }
+.rbox__label { font-size: 18rpx; font-weight: bold; }
+.rbox__label--claimed { color: #f9a8d4; }
+.rbox__label--locked { color: var(--color-text-light); }
+.rbox__btn { background: #FF9B9B; color: #fff; font-size: 18rpx; font-weight: bold; padding: 6rpx 20rpx; border-radius: var(--radius-pill); box-shadow: var(--shadow-sm); }
+.rewards__progress { display: flex; align-items: center; gap: 16rpx; padding: 0 16rpx; }
+
+/* 每日任务 */
+.rewards__tasks {
+  margin-top: 24rpx; padding: 40rpx; background: #fff; flex: 1;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: 0 -10rpx 30rpx rgba(255,182,193,0.1);
+}
+.rewards__tasks-head { display: flex; justify-content: space-between; align-items: center; font-weight: bold; color: var(--color-text); margin-bottom: 24rpx; }
+.rewards__tasks-cnt { font-size: 18rpx; color: #FF9B9B; }
+.task { display: flex; align-items: center; gap: 24rpx; background: rgba(253,242,248,0.5); border-radius: var(--radius-md); padding: 24rpx; margin-bottom: 20rpx; }
+.task__icon { width: 72rpx; height: 72rpx; background: #fff; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+.task__main { flex: 1; display: flex; flex-direction: column; gap: 4rpx; }
+.task__title { font-size: var(--fs-sm); font-weight: bold; color: var(--color-text); }
+.task__desc { font-size: 18rpx; color: var(--color-text-muted); }
+.task__done { font-size: 18rpx; font-weight: bold; font-style: italic; color: var(--color-text-light); }
+.task__btn { background: #FF9B9B; color: #fff; font-size: 18rpx; font-weight: bold; padding: 12rpx 28rpx; border-radius: var(--radius-pill); box-shadow: var(--shadow-sm); }

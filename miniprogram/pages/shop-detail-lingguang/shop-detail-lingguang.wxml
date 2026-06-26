@@ -1,0 +1,51 @@
+<!-- 03-01 灵光潮详情 -->
+<view class="page page--detail">
+  <!-- 浮动顶栏 -->
+  <view class="detail__floatbar">
+    <view class="float-btn" bindtap="onBack"><icon name="arrow-left" size="40" /></view>
+    <view class="float-btn"><icon name="share-forward-line" size="40" /></view>
+  </view>
+
+  <!-- 商品大图 -->
+  <view class="detail__visual">
+    <view class="glow-ring"></view>
+    <image class="detail__img" src="{{product.image}}" mode="aspectFit" />
+    <icon name="sparkles-fill" size="56" color="#facc15" custom-class="detail__spark" />
+  </view>
+
+  <view class="detail__body" wx:if="{{product}}">
+    <view class="detail__tags">
+      <text wx:if="{{product.discount}}" class="tag tag--orange">{{product.discount}}</text>
+      <text wx:for="{{product.tags}}" wx:for-item="t" wx:key="*this" class="tag tag--red">{{t}}</text>
+    </view>
+    <text class="detail__name">{{product.name}}</text>
+    <view class="detail__price-row">
+      <text class="detail__price">{{product.price}}元</text>
+      <text class="detail__origin">{{product.originPrice}}元</text>
+    </view>
+
+    <view class="desc-card">
+      <view class="desc-card__title">
+        <icon name="info-fill" size="32" color="#f9a8d4" />
+        <text>商品描述</text>
+      </view>
+      <text class="desc-card__text">{{product.desc}}</text>
+    </view>
+
+    <view class="attr-list">
+      <view class="attr" wx:for="{{product.attrs}}" wx:key="label">
+        <text class="attr__label">{{item.label}}</text>
+        <text class="attr__value">{{item.value}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部购买栏 -->
+  <view class="buy-bar">
+    <view class="buy-bar__price">
+      <text class="buy-bar__hint">总计</text>
+      <text class="buy-bar__amount">{{product.price}}</text>
+    </view>
+    <view class="btn-primary buy-bar__btn" bindtap="onPurchase">立即购买</view>
+  </view>
+</view>

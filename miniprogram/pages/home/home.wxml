@@ -1,0 +1,75 @@
+<!-- 01-home 首页/呦呦 -->
+<view class="page page--home">
+  <status-bar dark="{{true}}" />
+
+  <!-- 用户信息区 -->
+  <view class="user-row">
+    <view class="user-info">
+      <image class="user-info__avatar" src="{{pet.avatar}}" mode="aspectFill" />
+      <view class="user-info__text">
+        <text class="user-info__name">{{pet.name}}</text>
+        <text class="user-info__status">{{pet.online ? '在线' : '离线'}}</text>
+      </view>
+    </view>
+    <view class="notify-btn" bindtap="goFriends">
+      <icon name="menu-line" size="44" color="#fff" />
+      <view wx:if="{{hasUnread}}" class="notify-btn__dot"></view>
+    </view>
+  </view>
+
+  <!-- 状态卡片 -->
+  <view class="status-row">
+    <view class="status-chips">
+      <view class="chip">
+        <icon name="like-fill" size="28" color="#FF9B9B" />
+        <text>亲密称号 {{pet.intimacyTitle}}</text>
+      </view>
+      <view class="chip">
+        <icon name="paw-fill" size="28" color="#FF9B9B" />
+        <text>精力值 {{pet.energy}}/{{pet.energyMax}}</text>
+        <view class="chip__plus" bindtap="goShop">+</view>
+      </view>
+    </view>
+    <view class="collab-card">
+      <text class="collab-card__title">遇见卡皮巴拉</text>
+      <text class="collab-card__sub">联名上新</text>
+    </view>
+  </view>
+
+  <!-- 主体形象：呦呦吉祥物位图（透明背景），呼吸 + 张望 + 眨眼三层动效 -->
+  <view class="pet-stage">
+    <view class="yooyo-stage">
+      <image class="yooyo-img" src="/assets/yooyo-head.png" mode="aspectFit" />
+      <view class="yooyo-blink"></view>
+    </view>
+  </view>
+
+  <!-- 功能宫格：只放非 tabBar 的子页入口，避免与底部导航重复 -->
+  <view class="quick-grid">
+    <view class="quick-item" bindtap="goCheckin">
+      <view class="quick-item__icon">
+        <icon name="calendar-check-fill" size="56" color="#FF9B9B" />
+        <view class="quick-item__badge"></view>
+      </view>
+      <text class="quick-item__label">每日签到</text>
+    </view>
+    <view class="quick-item" bindtap="goFriends">
+      <view class="quick-item__icon">
+        <icon name="group-fill" size="56" color="#FF9B9B" />
+      </view>
+      <text class="quick-item__label">好友圈</text>
+    </view>
+    <view class="quick-item" bindtap="goRewards">
+      <view class="quick-item__icon">
+        <icon name="gift-fill" size="56" color="#FF9B9B" />
+      </view>
+      <text class="quick-item__label">成长奖励</text>
+    </view>
+    <view class="quick-item" bindtap="goWeeklyReport">
+      <view class="quick-item__icon">
+        <icon name="file-text-fill" size="56" color="#FF9B9B" />
+      </view>
+      <text class="quick-item__label">养成周报</text>
+    </view>
+  </view>
+</view>

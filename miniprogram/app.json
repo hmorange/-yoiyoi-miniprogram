@@ -1,0 +1,66 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/shop/shop",
+    "pages/mbti/mbti",
+    "pages/diary/diary",
+    "pages/profile/profile",
+    "pages/checkin/checkin",
+    "pages/shop-detail-lingguang/shop-detail-lingguang",
+    "pages/energy-shop/energy-shop",
+    "pages/shop-detail-energy/shop-detail-energy",
+    "pages/weekly-report/weekly-report",
+    "pages/rewards/rewards",
+    "pages/friends/friends"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationStyle": "custom"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "usingComponents": {
+    "icon": "/components/icon/icon",
+    "status-bar": "/components/status-bar/status-bar",
+    "page-nav": "/components/page-nav/page-nav"
+  },
+  "tabBar": {
+    "color": "#9ca3af",
+    "selectedColor": "#FF9B9B",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "呦呦",
+        "iconPath": "assets/tabbar/home.png",
+        "selectedIconPath": "assets/tabbar/home-active.png"
+      },
+      {
+        "pagePath": "pages/shop/shop",
+        "text": "商城",
+        "iconPath": "assets/tabbar/shop.png",
+        "selectedIconPath": "assets/tabbar/shop-active.png"
+      },
+      {
+        "pagePath": "pages/mbti/mbti",
+        "text": "性格",
+        "iconPath": "assets/tabbar/mbti.png",
+        "selectedIconPath": "assets/tabbar/mbti-active.png"
+      },
+      {
+        "pagePath": "pages/diary/diary",
+        "text": "心事",
+        "iconPath": "assets/tabbar/diary.png",
+        "selectedIconPath": "assets/tabbar/diary-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "assets/tabbar/profile.png",
+        "selectedIconPath": "assets/tabbar/profile-active.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+/**app.less —— 全局设计令牌与工具类（呦呦）**/
+
+page {
+  /* ── 主题色令牌 ───────────────────────────── */
+  --color-primary: #7BC67E;        /* 呦呦绿 */
+  --color-primary-deep: #2d5a30;
+  --color-pink: #FF9B9B;           /* 主粉 */
+  --color-pink-light: #FFB5B5;     /* 浅粉 */
+  --color-pink-50: #FFE4E6;
+  --color-beige: #E8D5B7;          /* 米色（功能宫格底） */
+  --color-yellow: #FFE4B5;
+  --color-orange: #FF9B9B;
+  --color-orange-800: #9a3412;
+
+  /* ── 中性色 ───────────────────────────────── */
+  --color-text: #1f2937;           /* gray-800 */
+  --color-text-muted: #9ca3af;     /* gray-400 */
+  --color-text-light: #d1d5db;     /* gray-300 */
+  --color-bg: #fdfcfb;
+  --color-bg-gray: #f3f4f6;
+  --color-line: #f3f4f6;
+
+  /* ── 圆角 ─────────────────────────────────── */
+  --radius-sm: 12rpx;
+  --radius-md: 24rpx;
+  --radius-lg: 32rpx;
+  --radius-xl: 48rpx;
+  --radius-pill: 999rpx;
+
+  /* ── 阴影 ─────────────────────────────────── */
+  --shadow-sm: 0 4rpx 10rpx rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 8rpx 20rpx rgba(0, 0, 0, 0.06);
+  --shadow-pink: 0 8rpx 20rpx rgba(255, 155, 155, 0.3);
+
+  /* ── 字号 ─────────────────────────────────── */
+  --fs-xs: 20rpx;
+  --fs-sm: 24rpx;
+  --fs-base: 28rpx;
+  --fs-lg: 32rpx;
+  --fs-xl: 40rpx;
+
+  font-family: 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* ── 工具类：布局 ───────────────────────────── */
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-1 { flex: 1; }
+.gap-xs { gap: 8rpx; }
+.gap-sm { gap: 16rpx; }
+.gap-md { gap: 24rpx; }
+.gap-lg { gap: 32rpx; }
+.items-center { align-items: center; }
+.items-end { align-items: flex-end; }
+
+/* ── 工具类：卡片 ───────────────────────────── */
+.card {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  padding: 32rpx;
+  box-shadow: var(--shadow-md);
+}
+.card-sm {
+  background: #fff;
+  border-radius: var(--radius-md);
+  padding: 24rpx;
+  box-shadow: var(--shadow-sm);
+}
+
+/* ── 工具类：胶囊标签 ───────────────────────── */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-xs);
+  font-weight: bold;
+}
+
+/* ── 工具类：按钮 ───────────────────────────── */
+.btn-primary {
+  background: var(--color-pink);
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 12rpx 40rpx;
+  font-weight: bold;
+  font-size: var(--fs-base);
+  box-shadow: var(--shadow-pink);
+}
+.btn-primary:active { transform: scale(0.96); }
+
+/* ── 状态栏安全区占位 ──────────────────────── */
+.safe-top { padding-top: env(safe-area-inset-top); }
+
+/* ── 进度条 ─────────────────────────────────── */
+.progress-bg {
+  background: var(--color-bg-gray);
+  height: 16rpx;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  flex: 1;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+}
+
+/* ── 隐藏滚动条 ─────────────────────────────── */
+::-webkit-scrollbar { display: none; }

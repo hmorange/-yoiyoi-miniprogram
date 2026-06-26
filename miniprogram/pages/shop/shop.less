@@ -1,0 +1,83 @@
+/* 03-shop 商城 */
+.page--shop {
+  min-height: 100vh;
+  background: #fff8f9;
+  display: flex;
+  flex-direction: column;
+}
+.shop__head {
+  background: #FFB5B5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.shop__body {
+  padding: 24rpx 32rpx 48rpx;
+}
+.banner {
+  background: #FFF8DC;
+  border-radius: var(--radius-lg);
+  padding: 48rpx;
+  margin-bottom: 32rpx;
+  overflow: hidden;
+}
+.banner__text { display: flex; flex-direction: column; }
+.banner__l1 {
+  color: #fff;
+  font-size: var(--fs-xl);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -2rpx;
+  -webkit-text-stroke: 2rpx #FF9B9B;
+}
+.banner__l2 {
+  color: #fff;
+  font-size: 64rpx;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -2rpx;
+  -webkit-text-stroke: 3rpx #FF9B9B;
+  margin-top: -8rpx;
+}
+
+/* 商品列表 */
+.product-list { display: flex; flex-direction: column; gap: 24rpx; }
+.product-card {
+  background: #fff;
+  border-radius: var(--radius-xl);
+  padding: 24rpx;
+  border: 3rpx solid #FFB5B5;
+  display: flex;
+  gap: 24rpx;
+}
+.product-card__img {
+  width: 160rpx;
+  height: 160rpx;
+  background: #fff7ed;
+  border-radius: var(--radius-md);
+  padding: 12rpx;
+  flex-shrink: 0;
+}
+.product-card__main { flex: 1; display: flex; flex-direction: column; }
+.product-card__name { font-weight: bold; font-size: var(--fs-base); color: var(--color-text); }
+.product-card__tags { display: flex; gap: 8rpx; margin-top: 8rpx; flex-wrap: wrap; }
+.tag--orange { background: #ffedd5; color: #f97316; }
+.tag--red { background: #fee2e2; color: #ef4444; }
+.product-card__price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 8rpx;
+}
+.product-card__origin { color: var(--color-text-light); font-size: var(--fs-xs); text-decoration: line-through; }
+.product-card__price { color: #FF9B9B; font-weight: bold; font-size: var(--fs-lg); }
+.product-card__buy {
+  background: #FF9B9B;
+  color: #fff;
+  border-radius: var(--radius-pill);
+  padding: 8rpx 32rpx;
+  font-weight: bold;
+  font-size: var(--fs-sm);
+  box-shadow: var(--shadow-pink);
+}
+.product-card__desc { color: #FF9B9B; font-size: 18rpx; margin-top: 12rpx; line-height: 1.6; }

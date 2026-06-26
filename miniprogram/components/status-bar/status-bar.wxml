@@ -1,0 +1,9 @@
+<!-- status-bar：原型里的假状态栏（时间 + 信号/5G/电池） -->
+<view class="status-bar safe-top {{dark ? 'status-bar--dark' : ''}}">
+  <text class="status-bar__time">{{time}}</text>
+  <view class="status-bar__icons">
+    <icon name="signal" size="32" />
+    <text class="status-bar__net">5G</text>
+    <icon name="battery-line" size="40" />
+  </view>
+</view>

@@ -1,0 +1,65 @@
+<!-- 08-profile 我的 -->
+<view class="page page--profile">
+  <!-- 顶部 -->
+  <view class="profile__top">
+    <view class="profile__topbar">
+      <view class="profile__back" bindtap="onBack"><icon name="arrow-left" size="32" /></view>
+      <view class="profile__bell"><icon name="notification-line" size="40" color="#9ca3af" /><view class="profile__bell-dot"></view></view>
+    </view>
+    <view class="profile__user">
+      <image class="profile__avatar" src="{{user.avatar}}" mode="aspectFill" />
+      <text class="profile__name">{{user.name}}</text>
+    </view>
+  </view>
+
+  <view class="profile__body">
+    <!-- 促销横幅 -->
+    <view class="promo" bindtap="goShop">
+      <view class="promo__left">
+        <text class="promo__title">首购 5 折！</text>
+        <text class="promo__sub">呦呦精力值恢复道具</text>
+      </view>
+      <view class="promo__right">
+        <text class="promo__num">50%</text>
+        <text class="promo__off">OFF</text>
+      </view>
+    </view>
+
+    <!-- 功能列表 -->
+    <view class="menu-group">
+      <view class="menu-item" bindtap="onMenu" data-key="invite">
+        <view class="menu-item__icon menu-item__icon--pink"><icon name="paper-airplane-fill" size="40" color="#FF9B9B" /></view>
+        <text class="menu-item__label">我有邀请码</text>
+        <icon name="right-line" size="28" color="#d1d5db" />
+      </view>
+      <view class="menu-item" bindtap="onMenu" data-key="life">
+        <view class="menu-item__icon menu-item__icon--pink"><icon name="pig-fill" size="40" color="#FF9B9B" /></view>
+        <text class="menu-item__label">数字生命管理</text>
+        <icon name="right-line" size="28" color="#d1d5db" />
+      </view>
+    </view>
+
+    <view class="menu-group menu-group--plain">
+      <view class="menu-item" bindtap="goFriends">
+        <icon name="group-line" size="36" color="#9ca3af" />
+        <text class="menu-item__label menu-item__label--plain">好友圈</text>
+        <icon name="right-line" size="28" color="#d1d5db" />
+      </view>
+      <view class="menu-item" bindtap="onMenu" data-key="settings">
+        <icon name="settings-3-line" size="36" color="#9ca3af" />
+        <text class="menu-item__label menu-item__label--plain">通用设置</text>
+        <icon name="right-line" size="28" color="#d1d5db" />
+      </view>
+      <view class="menu-item" bindtap="onMenu" data-key="help">
+        <icon name="question-line" size="36" color="#9ca3af" />
+        <text class="menu-item__label menu-item__label--plain">帮助与反馈</text>
+        <icon name="right-line" size="28" color="#d1d5db" />
+      </view>
+      <view class="menu-item" bindtap="onMenu" data-key="about">
+        <icon name="information-line" size="36" color="#9ca3af" />
+        <text class="menu-item__label menu-item__label--plain">关于呦呦</text>
+        <icon name="right-line" size="28" color="#d1d5db" />
+      </view>
+    </view>
+  </view>
+</view>

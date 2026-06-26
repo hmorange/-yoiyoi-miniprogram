@@ -1,0 +1,50 @@
+<!-- 06-friends 好友圈 -->
+<view class="page page--friends">
+  <!-- 顶部 -->
+  <view class="friends__top">
+    <view class="friends__topbar">
+      <view class="friends__back" bindtap="onBack"><icon name="arrow-left" size="32" /></view>
+    </view>
+    <view class="friends__user">
+      <image class="friends__avatar" src="{{user.avatar}}" mode="aspectFill" />
+      <view class="friends__userinfo">
+        <text class="friends__name">{{user.name}}</text>
+        <view class="friends__badges">
+          <view class="badge"><icon name="copper-coin-fill" size="28" color="#eab308" />{{user.copperCoin}}</view>
+          <view class="badge"><icon name="makeup-brush" size="28" color="#FF9B9B" />{{user.makeup}}</view>
+          <view class="badge"><icon name="hand-point-up" size="28" color="#f97316" />{{user.interaction}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="friends__body">
+    <!-- 互动通知 -->
+    <view class="notice" wx:if="{{notices.length}}">
+      <view class="notice__icon"><icon name="notification-fill" size="36" color="#FF9B9B" /></view>
+      <view class="notice__text">
+        <text class="notice__title">{{notices[0].fromName}} {{notices[0].text}}</text>
+        <text class="notice__date">{{notices[0].date}}</text>
+      </view>
+    </view>
+
+    <!-- 好友列表 -->
+    <view class="friends__list-head">
+      <text class="friends__list-title">我的好友</text>
+      <view class="friends__add" bindtap="onAdd"><icon name="add-fill" size="28" color="#FF9B9B" />好友</view>
+    </view>
+    <view class="friend-card" wx:for="{{friends}}" wx:key="id">
+      <image class="friend-card__avatar" src="{{item.avatar}}" mode="aspectFill" />
+      <view class="friend-card__info">
+        <text class="friend-card__name">{{item.name}}</text>
+        <view class="friend-card__meta">
+          <text>等级 {{item.level}}</text>
+          <text>{{item.online ? '在线' : '离线'}}</text>
+        </view>
+      </view>
+      <view class="friend-card__poke" bindtap="onPoke" data-id="{{item.id}}" data-name="{{item.name}}">
+        <icon name="hand-point-up" size="32" color="#FF9B9B" />
+      </view>
+    </view>
+  </view>
+</view>

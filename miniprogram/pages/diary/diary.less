@@ -1,0 +1,34 @@
+/* 07-diary 心事日记 */
+.page--diary {
+  min-height: 100vh;
+  background: #FFF8E1;
+  display: flex;
+  flex-direction: column;
+}
+.diary__head { padding: 8rpx 24rpx; }
+.diary__back { width: 56rpx; height: 56rpx; border-radius: 50%; background: rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-sm); }
+.diary__body { padding: 16rpx 40rpx 48rpx; }
+.diary__meta { display: flex; justify-content: space-between; align-items: center; margin-bottom: 32rpx; }
+.diary__month { display: flex; align-items: center; gap: 8rpx; font-weight: bold; font-size: var(--fs-lg); color: var(--color-text); }
+.diary__companion { background: #FF9B9B; color: #fff; padding: 10rpx 28rpx; border-radius: var(--radius-pill); font-size: var(--fs-xs); font-weight: bold; box-shadow: var(--shadow-sm); }
+
+.diary__week { white-space: nowrap; margin-bottom: 40rpx; }
+.week-day { display: inline-flex; flex-direction: column; align-items: center; gap: 8rpx; min-width: 88rpx; position: relative; }
+.week-day__label { font-size: 18rpx; color: var(--color-text-muted); }
+.week-day__num { width: 80rpx; height: 80rpx; border-radius: var(--radius-md); background: rgba(253,242,248,0.5); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: var(--fs-sm); color: #4b5563; }
+.week-day--active .week-day__num { background: #FF9B9B; color: #fff; box-shadow: 0 6rpx 12rpx rgba(255,155,155,0.3); }
+.week-day__dot { position: absolute; top: 48rpx; right: 16rpx; width: 14rpx; height: 14rpx; background: #ef4444; border-radius: 50%; border: 3rpx solid #FFF8E1; }
+
+.diary__list { display: flex; flex-direction: column; gap: 24rpx; }
+.entry { background: #fff; border-radius: var(--radius-xl); padding: 32rpx; box-shadow: var(--shadow-sm); border: 2rpx solid #fff; }
+.entry--os { position: relative; overflow: hidden; }
+.entry__head { display: flex; align-items: center; gap: 16rpx; margin-bottom: 16rpx; }
+.entry__icon { width: 56rpx; height: 56rpx; background: #fff0f3; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; }
+.entry__title { flex: 1; font-weight: bold; color: var(--color-text); }
+.entry__time { font-size: 18rpx; color: var(--color-text-muted); font-style: italic; }
+.entry__content { font-size: var(--fs-xs); color: #4b5563; line-height: 1.7; }
+.entry__os-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8rpx; }
+.entry__os-tag { font-size: 18rpx; font-weight: bold; color: #FF9B9B; text-transform: uppercase; letter-spacing: 4rpx; }
+.entry__content--os { font-weight: 500; }
+.entry--add { background: rgba(255,255,255,0.4); border: 3rpx dashed #fbcfe8; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12rpx; padding: 40rpx; }
+.entry__add-text { font-size: var(--fs-xs); font-weight: bold; color: #f9a8d4; }
